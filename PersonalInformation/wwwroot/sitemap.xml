@@ -30,7 +30,7 @@
 
 	<url>
 		<loc>https://crossplatformdev.com/blog</loc>
-		<lastmod>2026-11-11</lastmod>
+		<lastmod>2026-11-29</lastmod>
 		<changefreq>weekly</changefreq>
 		<priority>0.8</priority>
 	</url>
@@ -104,8 +104,50 @@
 		<changefreq>monthly</changefreq>
 		<priority>0.7</priority>
 	</url>
+	<url>
+		<loc>https://crossplatformdev.com/portfolio/shine-star-cleaning</loc>
+		<lastmod>2026-11-29</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/portfolio/csharp-mastery-hub</loc>
+		<lastmod>2026-11-29</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
 
 	<!-- ===== BLOG POSTS ===== -->
+	<url>
+		<loc>https://crossplatformdev.com/blog/lessons-from-popular-websites</loc>
+		<lastmod>2026-11-29</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/blog/google-business-profile-guide</loc>
+		<lastmod>2026-11-29</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/blog/pos-system-cost-canada</loc>
+		<lastmod>2026-11-29</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/blog/mobile-app-cost-canada</loc>
+		<lastmod>2026-11-29</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/blog/website-cost-canada</loc>
+		<lastmod>2026-11-29</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
 	<url>
 		<loc>https://crossplatformdev.com/blog/from-it-support-to-developer</loc>
 		<lastmod>2026-11-10</lastmod>
