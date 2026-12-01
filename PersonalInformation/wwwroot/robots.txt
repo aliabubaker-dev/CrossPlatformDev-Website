@@ -2,3 +2,4 @@
 Allow: /
 
 Sitemap: https://crossplatformdev.com/sitemap.xml
+Sitemap: https://crossplatformdev.com/sitemap-locations.xml

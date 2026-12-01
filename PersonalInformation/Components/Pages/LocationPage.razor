@@ -1,0 +1,209 @@
+﻿@page "/locations/{Slug}"
+@using System.Text.Json
+@using PersonalInformation.Models
+@using PersonalInformation.Services
+@inject LocationService Locations
+@inject NavigationManager Nav
+
+@if (_location is not null)
+{
+    <SeoHead Title="@_title" Description="@_description" Path="@($"/locations/{_location.Slug}")" />
+
+    <HeadContent>
+        @((MarkupString)_jsonLd)
+    </HeadContent>
+
+    <div class="page-enter">
+
+        <!-- ===== HERO ===== -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">@_location.City · @_location.Country</div>
+                    <h1>Software developer in <span class="grad-text">@_location.City</span></h1>
+                    <p>@_location.Tagline</p>
+                </div>
+                <p style="max-width: 760px;">@_location.Intro</p>
+                <div class="loc-actions">
+                    <a href="/contact" class="btn btn-primary">Get a free quote</a>
+                    <a href="/portfolio">See my work →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES ===== -->
+        <section class="section-tight">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">services</div>
+                    <h2>What I build for businesses in @_location.City</h2>
+                </div>
+                <div class="loc-grid">
+                    <a class="loc-card" href="/services/website-development">
+                        <h3>Website development in @_location.City</h3>
+                        <p>Fast, mobile-friendly business websites that customers in @_location.City can find on Google.</p>
+                    </a>
+                    <a class="loc-card" href="/services/mobile-apps">
+                        <h3>Mobile app development in @_location.City</h3>
+                        <p>Android and cross-platform apps, from first wireframe to a published app.</p>
+                    </a>
+                    <a class="loc-card" href="/services/business-systems">
+                        <h3>POS and business systems in @_location.City</h3>
+                        <p>Inventory, point-of-sale, scheduling and reporting built around how you work.</p>
+                    </a>
+                    <a class="loc-card" href="/services/ongoing-support">
+                        <h3>Ongoing support</h3>
+                        <p>Bug fixes, updates and IT support after launch.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LOCAL CONTENT ===== -->
+        <section class="section-tight">
+            <div class="container">
+                <h2>Who I help in @_location.City</h2>
+                <p style="max-width: 760px;">@_location.LocalAngle</p>
+                <ul class="loc-list">
+                    @foreach (var need in _location.LocalNeeds)
+                    {
+                        <li>@need</li>
+                    }
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== GUIDES ===== -->
+        <section class="section-tight">
+            <div class="container">
+                <h2>Helpful guides</h2>
+                <ul class="loc-list">
+                    <li><a href="/blog/google-business-profile-guide">How to set up your Google Business Profile</a></li>
+                    @if (_location.CountryCode == "CA")
+                    {
+                        <li><a href="/blog/website-cost-canada">How much does a website cost in Canada?</a></li>
+                        <li><a href="/blog/pos-system-cost-canada">POS system cost in Canada</a></li>
+                        <li><a href="/blog/mobile-app-cost-canada">Mobile app cost in Canada</a></li>
+                    }
+                    else
+                    {
+                        <li><a href="/blog/building-a-pos-system">Building a POS system</a></li>
+                        <li><a href="/blog/website-vs-web-app">Website or web app: which do you need?</a></li>
+                    }
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== FAQ ===== -->
+        <section class="section-tight">
+            <div class="container">
+                <h2>Frequently asked questions</h2>
+                <div class="loc-faq">
+                    @foreach (var faq in _faqs)
+                    {
+                        <details>
+                            <summary>@faq.Question</summary>
+                            <p>@faq.Answer</p>
+                        </details>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== NEARBY ===== -->
+        <section class="section-tight">
+            <div class="container">
+                <h2>Other locations I serve</h2>
+                <div class="loc-grid">
+                    @foreach (var r in Locations.GetRelated(_location))
+                    {
+                        <a class="loc-card" href="/locations/@r.Slug">
+                            <h3>Software developer in @r.City</h3>
+                            <p>@r.Region, @r.Country</p>
+                        </a>
+                    }
+                </div>
+                <p style="margin-top: var(--space-4);"><a href="/locations">View all locations →</a></p>
+            </div>
+        </section>
+
+        <!-- ===== CTA ===== -->
+        <section class="section-tight">
+            <div class="container">
+                <div class="cta-banner">
+                    <h2 style="font-size: 2rem;">Need a developer in @_location.City?</h2>
+                    <p style="max-width: 500px; margin: 0 auto var(--space-5);">Tell me about your business and I'll recommend the right build. The first call is free.</p>
+                    <a href="/contact" class="btn btn-primary">Get a free quote</a>
+                </div>
+            </div>
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter] public string? Slug { get; set; }
+
+    private LocationInfo? _location;
+    private string _title = "";
+    private string _description = "";
+    private string _jsonLd = "";
+    private IReadOnlyList<LocationFaq> _faqs = [];
+
+    protected override void OnParametersSet()
+    {
+        _location = Locations.GetBySlug(Slug);
+        if (_location is null)
+        {
+            Nav.NotFound();
+            return;
+        }
+
+        var l = _location;
+        _title = $"Software Developer in {l.City} | Websites, Apps & POS";
+        _description = $"Software developer in {l.City}, {l.Region}. Custom websites, mobile apps, POS and business systems for {l.City} businesses. Free quote.";
+
+        _faqs =
+        [
+            new($"Do you work with businesses in {l.City}?",
+                $"Yes. I work with businesses in {l.City} and across {l.Country}. Meetings happen by video call or chat, and the whole project, from first call to launch and support, can be handled online."),
+            new("How do I get a quote?",
+                "Send me a message through the contact page. We book a short discovery call to understand your business, and then I send a clear quote with scope and timeline."),
+            l.LocalFaq
+        ];
+
+        _jsonLd = BuildJsonLd(l);
+    }
+
+    private static string BuildJsonLd(LocationInfo l)
+    {
+        var data = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "ProfessionalService",
+            ["name"] = "CrossPlatformDev",
+            ["description"] = "Custom websites, mobile apps, POS systems and business software.",
+            ["url"] = "https://crossplatformdev.com/",
+            ["image"] = "https://crossplatformdev.com/og-cover.png",
+            ["email"] = "info@crossplatformdev.com",
+            ["telephone"] = "+12893098905",
+            ["areaServed"] = new Dictionary<string, object>
+            {
+                ["@type"] = "City",
+                ["name"] = l.City,
+                ["containedInPlace"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "Country",
+                    ["name"] = l.Country
+                }
+            },
+            ["sameAs"] = new[]
+            {
+                "https://github.com/aliabubaker-dev",
+                "https://www.linkedin.com/in/ali-abubaker-a840081a0/",
+                "https://x.com/AliAbubakerDev"
+            }
+        };
+
+        return $"<script type=\"application/ld+json\">{JsonSerializer.Serialize(data)}</script>";
+    }
+}

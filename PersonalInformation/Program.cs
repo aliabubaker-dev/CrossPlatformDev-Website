@@ -28,6 +28,7 @@ builder.Services.AddWebOptimizer(pipeline =>
 
 builder.Services.AddScoped<ThemeService>();
 builder.Services.AddSingleton<BlogService>();
+builder.Services.AddSingleton<LocationService>();
 builder.Configuration.AddUserSecrets<Program>();
 
 // Lets the contact form read the visitor's IP address for rate limiting
@@ -96,5 +97,19 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+app.MapGet("/sitemap-locations.xml", (LocationService locations) =>
+{
+    var sb = new System.Text.StringBuilder();
+    sb.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+    sb.Append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
+    sb.Append("<url><loc>https://crossplatformdev.com/locations</loc></url>");
+    foreach (var l in locations.All)
+    {
+        sb.Append($"<url><loc>https://crossplatformdev.com/locations/{l.Slug}</loc></url>");
+    }
+    sb.Append("</urlset>");
+    return Results.Content(sb.ToString(), "application/xml");
+});
 
 app.Run();

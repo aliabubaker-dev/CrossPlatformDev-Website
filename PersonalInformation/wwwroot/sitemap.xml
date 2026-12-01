@@ -41,6 +41,74 @@
 		<priority>0.7</priority>
 	</url>
 
+		<!-- ===== LOCATION PAGES ===== -->
+	<url>
+		<loc>https://crossplatformdev.com/locations</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/erbil</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/sulaymaniyah</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/duhok</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/kirkuk</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/baghdad</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/toronto</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/vancouver</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/calgary</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/edmonton</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://crossplatformdev.com/locations/ottawa</loc>
+		<lastmod>2026-12-01</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+
 	<!-- ===== SERVICE DETAIL PAGES ===== -->
 	<url>
 		<loc>https://crossplatformdev.com/services/website-development</loc>

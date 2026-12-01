@@ -1,0 +1,60 @@
+﻿@page "/locations"
+@using PersonalInformation.Models
+@using PersonalInformation.Services
+@inject LocationService LocationData
+
+<SeoHead Title="Software Developer in Canada & Kurdistan | CrossPlatformDev"
+         Description="Websites, mobile apps, POS and business systems for businesses in Erbil, Sulaymaniyah, Duhok, Baghdad, Toronto, Vancouver, Calgary and more. Free quote."
+         Path="/locations" />
+
+<div class="page-enter">
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">locations</div>
+                <h1>Software developer for businesses in <span class="grad-text">Kurdistan, Iraq and Canada</span></h1>
+                <p>I build custom websites, mobile apps, POS systems and business software for clients in Iraq (including the Kurdistan Region) and Canada. Choose your city to see how I can help.</p>
+            </div>
+
+            <h2>Kurdistan Region and Iraq</h2>
+            <div class="loc-grid">
+                @foreach (var l in LocationData.ByCountry("IQ"))
+                {
+                    <a class="loc-card" href="/locations/@l.Slug">
+                        <h3>Software developer in @l.City</h3>
+                        <p>@l.Region, @l.Country</p>
+                    </a>
+                }
+            </div>
+
+            <h2 style="margin-top: var(--space-6);">Canada</h2>
+            @foreach (var province in LocationData.ByCountry("CA").GroupBy(x => x.Region).OrderBy(g => g.Key))
+            {
+                <h3 style="margin: var(--space-5) 0 var(--space-3);">@province.Key</h3>
+                <div class="loc-grid">
+                    @foreach (var l in province.OrderBy(x => x.City))
+                    {
+                        <a class="loc-card" href="/locations/@l.Slug">
+                            <h3>Software developer in @l.City</h3>
+                            <p>@l.Region, @l.Country</p>
+                        </a>
+                    }
+                </div>
+            }
+
+
+
+
+        </div>
+    </section>
+
+    <section class="section-tight">
+        <div class="container">
+            <div class="cta-banner">
+                <h2 style="font-size: 2rem;">Don't see your city?</h2>
+                <p style="max-width: 500px; margin: 0 auto var(--space-5);">I work with clients online anywhere in Canada and Iraq. Tell me about your business and I'll get back to you.</p>
+                <a href="/contact" class="btn btn-primary">Get a free quote</a>
+            </div>
+        </div>
+    </section>
+</div>

@@ -2482,3 +2482,65 @@
                     transform: none !important;
                 }
 }
+/* ===== LOCATION PAGES ===== */
+.loc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-4);
+}
+
+.loc-card {
+    display: block;
+    padding: var(--space-4);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    transition: border-color 0.2s, transform 0.3s var(--ease-out-expo);
+}
+
+    .loc-card:hover {
+        border-color: var(--accent-cyan);
+        transform: translateY(-3px);
+    }
+
+    .loc-card h3 {
+        margin: 0 0 var(--space-1);
+        font-size: 1.05rem;
+    }
+
+    .loc-card p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+    }
+
+.loc-list {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+}
+
+.loc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.loc-faq details {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.loc-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.loc-faq p {
+    margin: var(--space-2) 0 0;
+    color: var(--text-secondary);
+}
