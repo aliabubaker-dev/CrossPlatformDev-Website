@@ -41,6 +41,14 @@
 		<priority>0.7</priority>
 	</url>
 
+	<!-- ===== Liceness PAGES ===== -->
+	<url>
+		<loc>https://crossplatformdev.com/BusinessRegistration</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+
 		<!-- ===== LOCATION PAGES ===== -->
 	<url>
 		<loc>https://crossplatformdev.com/locations</loc>
