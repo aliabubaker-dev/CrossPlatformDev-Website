@@ -1,0 +1,52 @@
+﻿@page "/business-registration"
+
+<SeoHead Title="Business Registration | CrossPlatformDev"
+         Description="CrossPlatformDev is a registered business in Ontario, Canada, operated by Ali Abubaker as a sole proprietorship."
+         Path="/business-registration" />
+
+<div class="page-enter">
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">trust</div>
+                <h1>Registered <span class="grad-text">business in Ontario</span></h1>
+                <p>CrossPlatformDev is a legally registered business name in the Province of Ontario, Canada.</p>
+            </div>
+
+            <ul class="loc-list">
+                <li><strong>Business name:</strong> CrossPlatformDev</li>
+                <li><strong>Structure:</strong> Sole proprietorship</li>
+                <li><strong>Registrant:</strong> Ali Abubaker</li>
+                <li><strong>Registered under:</strong> Business Names Act (Ontario)</li>
+                <li><strong>Registration effective:</strong> November 29, 2026</li>
+            </ul>
+
+            <p style="max-width: 720px; margin-top: var(--space-4);">
+                Business name registrations in Ontario are public records. Click the button to open the official
+                Ontario registry and see my registration. No account is needed.
+            </p>
+
+            <div class="loc-actions">
+                <a href="@RegistryLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Verify on the Ontario Registry →</a>
+            </div>
+
+            <p style="max-width: 720px; margin-top: var(--space-3); font-size: 0.92rem;">
+                Business name: <code style="user-select: all;">CROSSPLATFORMDEV</code><br />
+                Link not working? Open the
+                <a href="https://www.ontario.ca/page/ontario-business-registry#section-3" target="_blank" rel="noopener noreferrer">Ontario Business Registry page</a>,
+                click <strong>Search the OBR</strong>, and search for the name above.
+            </p>
+
+            <div class="loc-actions">
+                <a href="/contact" class="btn btn-primary">Contact me</a>
+                <a href="/about">About me →</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+@code {
+    // Direct link to the registry record. If Ontario expires this session link,
+    // replace it with a fresh one (or point it to the ontario.ca registry page).
+    private const string RegistryLink = "https://www.appmybizaccount.gov.on.ca/onbis/master/viewInstance/view.pub?id=3abd3bce3cc0ad2adc53867727d7df6262181d79edc1cfd4&_timestamp=6316714322700326";
+}
